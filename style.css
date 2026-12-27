@@ -445,65 +445,6 @@ h2 {
 .details .countdown-label { font-size: .9rem; }
 .details .countdown-complete { font-size: 1.4rem; }
 
-.schedule-section {
-  width: 100%;
-  text-align: center;
-}
-
-.schedule-section.slide.active {
-  display: block;
-  height: 100svh;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-.schedule-card {
-  width: min(100%, 960px);
-  margin: 24px auto 0;
-  padding: clamp(18px, 3vw, 32px);
-  border: 4px solid transparent;
-  border-radius: 12px;
-  color: var(--card-ink);
-  background: linear-gradient(140deg, var(--paper) 0%, var(--paper) 64%, rgba(240,216,149,.2) 100%) padding-box, var(--gold-metal) border-box;
-  box-shadow: inset 0 1px 0 rgba(247,251,252,.72), inset 0 -1px 0 rgba(143,108,50,.7), inset 0 0 0 1px var(--gold-light), 0 8px 18px rgba(31,31,22,.24);
-}
-
-.program-list {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  text-align: left;
-}
-
-.program-item {
-  display: grid;
-  grid-template-columns: minmax(112px, 150px) minmax(0, 1fr);
-  gap: clamp(12px, 2.4vw, 28px);
-  align-items: start;
-  padding: 14px 0;
-  border-bottom: 1px solid rgba(216,175,86,.52);
-}
-
-.program-item:last-child { border-bottom: 0; }
-
-.program-time {
-  color: #9B6A0A;
-  font-family: var(--font-roman);
-  font-size: clamp(.76rem, 1.3vw, .9rem);
-  font-weight: 700;
-  letter-spacing: .02em;
-  white-space: nowrap;
-}
-
-.program-description {
-  margin: 0;
-  color: var(--card-ink);
-  font-family: var(--font-reading);
-  font-size: clamp(.78rem, 1.35vw, .92rem);
-  line-height: 1.6;
-}
-
 .courses-section { padding: 32px 20px; }
 
 .courses-section.slide.active {
@@ -806,8 +747,7 @@ h2,
 .countdown-complete,
 .detail-label,
 .career-roster-title,
-.career-photo-title,
-.program-time {
+.career-photo-title {
   background-image: var(--gold-text-metal);
   background-clip: text;
   -webkit-background-clip: text;
@@ -821,10 +761,6 @@ h2,
   background-image: none;
   -webkit-text-fill-color: #000;
   -webkit-text-stroke: 0;
-}
-
-.program-time {
-  background-image: var(--gold-text-metal-on-paper);
 }
 
 .group-photo {
