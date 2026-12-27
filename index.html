@@ -498,8 +498,8 @@
         throw new Error("No se encontró el contador de la graduación.");
       }
 
-      function startBackgroundMusic() {
-        backgroundMusic.muted = true;
+      function startBackgroundMusic(isUserGesture) {
+        backgroundMusic.muted = !isUserGesture;
         var playback = backgroundMusic.play();
         if (!playback || typeof playback.then !== "function") return;
 
@@ -732,6 +732,7 @@
       }
 
       document.addEventListener("click", function () {
+        startBackgroundMusic(true);
         goForward();
       });
 
@@ -752,9 +753,11 @@
 
         if (event.key === "ArrowRight" || event.key === " " || event.key === "Enter") {
           event.preventDefault();
+          startBackgroundMusic(true);
           goForward();
         } else if (event.key === "ArrowLeft") {
           event.preventDefault();
+          startBackgroundMusic(true);
           goBack();
         }
       });
