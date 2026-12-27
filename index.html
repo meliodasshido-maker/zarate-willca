@@ -21,6 +21,14 @@
     <span>Atrás</span>
   </button>
 
+  <button class="sound-button" id="soundButton" type="button" aria-label="Activar sonido">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <span>Sonido</span>
+  </button>
+
   <main id="slides" aria-label="Invitación al acto de graduación">
     <section class="hero slide active" aria-label="Portada de la invitación" tabindex="0">
       <div class="hero-content">
@@ -105,6 +113,7 @@
       var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
       var instruction = document.getElementById("slideInstruction");
       var backgroundMusic = document.getElementById("backgroundMusic");
+      var soundButton = document.getElementById("soundButton");
       var backButton = document.getElementById("backButton");
       var careerIndex = document.getElementById("careerIndex");
       var finishCareersButton = document.getElementById("finishCareersButton");
@@ -493,6 +502,7 @@
       if (closingIndex < 0) throw new Error("No se encontró la pantalla final.");
       if (!finishCareersButton) throw new Error("No se encontró el botón para finalizar las carreras.");
       if (!backgroundMusic) throw new Error("No se encontró el reproductor de música.");
+      if (!soundButton) throw new Error("No se encontró el botón de sonido.");
       if (!countdown || !countdownComplete || !countdownDays || !countdownHours ||
           !countdownMinutes || !countdownSeconds) {
         throw new Error("No se encontró el contador de la graduación.");
@@ -739,6 +749,12 @@
       backButton.addEventListener("click", function (event) {
         event.stopPropagation();
         goBack();
+      });
+
+      soundButton.addEventListener("click", function (event) {
+        event.stopPropagation();
+        backgroundMusic.volume = 1;
+        startBackgroundMusic(true);
       });
 
       finishCareersButton.addEventListener("click", function (event) {

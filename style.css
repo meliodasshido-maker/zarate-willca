@@ -95,6 +95,43 @@ main {
   line-height: 1;
 }
 
+.sound-button {
+  position: fixed;
+  z-index: 6;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  width: 58px;
+  height: 66px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border: 1px solid var(--gold-classic);
+  border-radius: 12px;
+  color: var(--card-ink);
+  background: var(--gold-metal);
+  box-shadow: 0 3px 10px rgba(31,31,22,.16);
+  transition: background .2s, transform .2s;
+}
+
+.sound-button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, var(--gold-champagne), var(--gold-dark));
+}
+
+.sound-button:focus-visible {
+  outline: 3px solid var(--paper);
+  outline-offset: 3px;
+}
+
+.sound-button svg { width: 23px; height: 23px; }
+.sound-button span {
+  font-family: var(--font-roman);
+  font-size: .68rem;
+  line-height: 1;
+}
+
 .slide {
   position: relative;
   display: none;
@@ -880,6 +917,7 @@ h2,
   .detail { padding-right: 4px; padding-left: 4px; }
   .group-photo { aspect-ratio: 4 / 3; }
   .back-button { top: 10px; left: 10px; width: 52px; height: 60px; }
+  .sound-button { top: 10px; right: 10px; width: 52px; height: 60px; }
   .slide-instruction { bottom: 10px; font-size: .6rem; }
 }
 
